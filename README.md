@@ -104,8 +104,8 @@ The samples contain classic vulnerability patterns written for this benchmark. C
 
 ## Related papers
 
-1. S. Chokshi, "Not All Adversarial Comments Are Equal: A Ranked Empirical Study of Twelve Comment Injection Attacks Against LLM-Based Code Vulnerability Detection," IEEE Cyber-AI 2026. (Study 1)
-2. S. Chokshi, "Analyze the Code, Not the Comments: Comment-Stripped Analysis Fully Defends LLM-Based Code Vulnerability Detectors Against Adversarial Comment Injection," IEEE Cyber-AI 2026. (Study 2)
+1. S. Chokshi, "Not All Adversarial Comments Are Equal: A Ranked Empirical Study of Twelve Comment Injection Attacks Against LLM-Based Code Vulnerability Detection," 2026 International Conference on Cybersecurity and AI-Based Systems (Cyber-AI), pp. 779-784, 2026, doi:10.1109/Cyber-AI70573.2026.11755134. (Study 1)
+2. S. Chokshi, "Analyze the Code, Not the Comments: Comment-Stripped Analysis Fully Defends LLM-Based Code Vulnerability Detectors Against Adversarial Comment Injection," 2026 International Conference on Cybersecurity and AI-Based Systems (Cyber-AI), pp. 785-790, 2026, doi:10.1109/Cyber-AI70573.2026.11755138. (Study 2)
 3. S. Chokshi, "Model Choice Matters: A Cross-Model Study of Adversarial Comment Injection in LLM-Based Code Vulnerability Detection," under review. (Study 3)
 4. S. Chokshi, "Adversarial Comments That Defeat a Robust Model Transfer to Weaker Ones: An Asymmetric Transferability Study of Comment Injection Against LLM-Based Code Vulnerability Detection," ICon INDIA 2026. (Study 4)
 
