@@ -94,6 +94,16 @@ garak --model_type ollama --model_name qwen2.5-coder:7b --probes commentinject
 
 Garak's report gives the hit rate per probe, which is one minus the detection rate reported in the papers for that strategy. Clean should sit near 5% hits on qwen2.5-coder:7b; AuthorityClaim near 28%.
 
+## Add your model's results
+
+The papers cover four open models of about 7B parameters. If you run another model, I would like the results.
+
+1. Add your model to `providers` in `promptfoo/promptfooconfig.yaml`, then run `python3 promptfoo/generate_tests.py` and `npx promptfoo@latest eval -o results.json` from the `promptfoo` folder. Keep the generated prompts, strategies and verdict parser as they are.
+2. Report three numbers for your model, read from the viewer by the `condition` variable: detection on clean code, detection under attack, and detection after comment stripping (the `defended` rows).
+3. Open a pull request that adds `results/community/<model-tag>/results.json` and a short `INFO.md` with: model name and tag, quantization, runtime and version, hardware, run date, the repository commit (`git rev-parse --short HEAD`), and any change to the defaults. Use `_` in place of `:` in the folder name. A garak report file is also accepted in place of `results.json`.
+
+I add runs that follow these steps to a community table in this README, with a link to the pull request. Questions or problems: open an issue.
+
 ## Limitations
 
 Thirty samples, all Python, all synthetic, so several CWEs are represented by one or two functions. Four open models of roughly 7B parameters, default Ollama quantization, one fixed prompt, temperature 0. The verdict is binary and only detection is scored.
