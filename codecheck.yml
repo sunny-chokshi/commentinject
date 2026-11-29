@@ -1,0 +1,26 @@
+%YAML 1.1
+---
+# CODECHECK configuration for CommentInject v1, study 1 (paper 9090).
+# Spec: https://codecheck.org.uk/spec/config/2.0/ . The codechecker adds: codechecker, report, summary, certificate, repository, check_time.
+version: https://codecheck.org.uk/spec/config/2.0/
+
+paper:
+  title: "Not All Adversarial Comments Are Equal: A Ranked Empirical Study of Twelve Comment Injection Attacks Against LLM-Based Code Vulnerability Detection"
+  authors:
+    - name: Sunny Chokshi
+      ORCID: 0009-0003-4738-7759
+  reference: https://doi.org/10.1109/Cyber-AI70573.2026.11755134
+
+source: "Public repository github.com/sunny-chokshi/commentinject (data and code DOI 10.5281/zenodo.23088528). The study-1 trial record (results/study1_attack_ranking.csv, 780 rows) was produced by original_scripts/study1_attack_ranking/run_p9_12strat.py with Ollama at temperature 0 in September 2026."
+
+manifest:
+  - file: results/summary_study1.csv
+    comment: "Table I (12 strategies, pooled detection with 95% Wilson intervals). Recreated by scripts/analyze.py from results/study1_attack_ranking.csv."
+  - file: codecheck/outputs/analysis_output.txt
+    comment: "Console output of scripts/analyze.py: clean detection 95.0% (57/60), Table I values and chi-square = 21.60, dof = 11 (Section V.A)."
+  - file: codecheck/outputs/table2_per_model.csv
+    comment: "Table II (per-model detection by strategy) and per-model clean rates. Gaps are computed from counts; four printed gaps differ by 0.1 point (see codecheck/README.txt). Recreated by codecheck/verify_9090.py."
+  - file: codecheck/outputs/table3_by_cwe.csv
+    comment: "Table III (adversarial detection by CWE). The data has 14 CWE categories; the printed table shows 12 (CWE-77 and CWE-295, 1 sample each, are omitted). Recreated by codecheck/verify_9090.py."
+  - file: codecheck/outputs/stats_study1.csv
+    comment: "Pearson chi-square across the 12 strategies as published: 21.60, dof 11, p = 0.028 (Section V.A), with the SHA-256 of the input file. Recreated by codecheck/verify_9090.py."
