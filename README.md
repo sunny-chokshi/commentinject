@@ -47,6 +47,12 @@ Reproduce every number below with `python3 scripts/analyze.py` (standard library
 - **Study 3.** Under attack, detection ranged from 17.5% (codegemma:7b) to 93.3% (qwen2.5-coder:7b), although every model's clean baseline was 76.7% or higher (chi-square = 145.08, dof = 3).
 - **Study 4.** Mean cross-model transfer rate 53.0%. Only 2.9% of adversarial cases fooled all four models.
 
+## Reproducing the reported numbers (no models needed)
+
+`scripts/analyze.py` regenerates every reported number from the recorded trials in `results/`. Python 3 standard library only: no packages, GPU, API key or network after cloning. For Study 1 (paper DOI 10.1109/Cyber-AI70573.2026.11755134, 780 trials), `codecheck/README.txt` gives the exact commands, expected outputs and known presentation differences. Measured on December 14, 2026 on a clean clone: 0.03 s wall time and about 15 MB of RAM (Apple M4, Python 3.14.6).
+
+Re-running the models (below) is optional. Study 1 needs Ollama and about 8.5 GB of models, with no API key or paid service; the author's full Study 1 rerun on November 29, 2026 took 1,127 s on the same laptop.
+
 ## Reproducing the experiments
 
 `original_scripts/` holds each study's harness **exactly as it was run**, one folder per study. Each folder is self-contained.

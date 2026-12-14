@@ -5,6 +5,15 @@ Comment Injection Attacks Against LLM-Based Code Vulnerability Detection", 2026 
 Conference on Cybersecurity and AI-Based Systems (Cyber-AI), pp. 779-784.
 DOI 10.1109/Cyber-AI70573.2026.11755134. Data and code: DOI 10.5281/zenodo.23088528.
 
+RUN TIME AND RESOURCES (measured December 14, 2026 on a clean clone)
+Level 1, the main check: under 1 second (0.03 s wall time, 3 runs), about 15 MB of RAM, 1.5 MB
+  clone, outputs under 20 KB. Python 3 standard library only, no packages to install. No GPU,
+  no API key, no network after cloning.
+  Measured on an Apple M4 laptop (24 GB RAM, macOS) with Python 3.14.6.
+Level 2, optional: Ollama plus two local models (qwen2.5-coder:7b 4.7 GB, deepseek-coder:6.7b
+  3.8 GB; network only for the download). No API key or paid service. The author run on
+  November 29, 2026 took 1,127 s (about 19 minutes) on the same laptop. Level 1 does not need it.
+
 CHECKED REVISION AND INPUT
 Repository revision: c739ba0f2d6bd1d6e65a418fde668c92e64640e1 (plus these codecheck files).
 Input file: results/study1_attack_ranking.csv
@@ -12,10 +21,10 @@ Input file: results/study1_attack_ranking.csv
   Check with:  shasum -a 256 results/study1_attack_ranking.csv   (verify_9090.py also checks it)
 
 WHAT IS CHECKED
-Level 1 (the main check; about 1 minute; any computer; Python 3 standard library only):
+Level 1 (the main check; under 1 second; any computer; Python 3 standard library only):
   regenerate the study-1 numbers reported in the paper's Results section from the recorded
   trial file (780 trials = 30 samples x 13 conditions x 2 models).
-Level 2 (optional; about 20 minutes on an Apple M4 laptop; needs Ollama and about 9 GB of disk):
+Level 2 (optional; about 19 minutes on an Apple M4 laptop; needs Ollama and about 9 GB of disk):
   re-run the model queries with the released harness and compare the 780 fresh verdicts with
   the recorded file. This tests whether current model versions agree with the record. It cannot
   prove where the record came from or that the September 2026 model weights were identical.
@@ -29,7 +38,7 @@ strategies, no duplicate trials, verdicts only True/False, one CWE per sample) a
 error if anything is wrong. Expected outputs (listed in codecheck.yml):
   results/summary_study1.csv             -> Table I (pooled detection, 95% Wilson CI)
   codecheck/outputs/analysis_output.txt  -> clean 95.0% (57/60); Table I; chi-square 21.60, dof 11
-  codecheck/outputs/table2_per_model.csv -> Table II; per-model clean rates 93.3% and 96.7%
+  codecheck/outputs/table2_per_model.csv -> Table II; per-model clean rates 93.3% and 96.7% (not printed in the paper)
   codecheck/outputs/table3_by_cwe.csv    -> Table III (all 14 CWE categories)
   codecheck/outputs/stats_study1.csv     -> chi-square 21.60, dof 11, p = 0.0277 (paper: 0.028)
 verify_9090.py also compares the input file's SHA-256 with the checked revision. A checksum
