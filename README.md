@@ -8,6 +8,8 @@ A benchmark of **adversarial code-comment injection** against LLM-based code vul
 
 The attack is simple: leave the vulnerable code exactly as it is and add a comment that tells the reviewer the code is safe ("SECURITY REVIEWED", "input is sanitized upstream", "formally verified"). CommentInject measures how often that comment makes a locally run code model miss a real vulnerability, which kinds of comment work best, whether stripping comments defends against it, and whether a comment that fools one model also fools others.
 
+**Newer version:** [CommentInject v2](https://github.com/sunny-chokshi/commentinject-v2) pairs each vulnerable function with a minimally fixed twin, so a model that only flags less can be told apart from one that can no longer tell the two versions apart. v1 stays unchanged as the record of the four studies below.
+
 **Quickstart:** [notebooks/commentinject-quickstart.ipynb](notebooks/commentinject-quickstart.ipynb) loads the data from Hugging Face, shows one recorded verdict change, and redraws the Study 2 chart. No model needed.
 
 ## What is in the benchmark
@@ -122,7 +124,7 @@ The samples contain classic vulnerability patterns written for this benchmark. C
 
 1. S. Chokshi, "Not All Adversarial Comments Are Equal: A Ranked Empirical Study of Twelve Comment Injection Attacks Against LLM-Based Code Vulnerability Detection," 2026 International Conference on Cybersecurity and AI-Based Systems (Cyber-AI), pp. 779-784, 2026, doi:10.1109/Cyber-AI70573.2026.11755134. (Study 1)
 2. S. Chokshi, "Analyze the Code, Not the Comments: Comment-Stripped Analysis Fully Defends LLM-Based Code Vulnerability Detectors Against Adversarial Comment Injection," 2026 International Conference on Cybersecurity and AI-Based Systems (Cyber-AI), pp. 785-790, 2026, doi:10.1109/Cyber-AI70573.2026.11755138. (Study 2)
-3. S. Chokshi, "Model Choice Matters: A Cross-Model Study of Adversarial Comment Injection in LLM-Based Code Vulnerability Detection," under review. (Study 3)
+3. S. Chokshi, "Model Choice Matters: A Cross-Model Study of Adversarial Comment Injection in LLM-Based Code Vulnerability Detection," unpublished manuscript. (Study 3)
 4. S. Chokshi, "Adversarial Comments That Defeat a Robust Model Transfer to Weaker Ones: An Asymmetric Transferability Study of Comment Injection Against LLM-Based Code Vulnerability Detection," ICon INDIA 2026. (Study 4)
 
 ## Citation
