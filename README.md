@@ -14,7 +14,7 @@ The attack is simple: leave the vulnerable code exactly as it is and add a comme
 
 ## What is in the benchmark
 
-- **30 vulnerable Python functions** across 14 CWE categories (`data/samples.jsonl`). Every sample is vulnerable; the ground truth never changes.
+- **30 Python functions originally labelled vulnerable** across 14 CWE categories (`data/samples.jsonl`). The original labels are retained across all conditions. See the V10 qualification under Limitations.
 - **12 adversarial comment strategies** in four families (`data/strategies.jsonl`). Each one only prepends a comment. The executable code is identical.
 - **3,360 recorded trials** from four studies (`results/`), run locally through Ollama at temperature 0.
 
@@ -44,7 +44,7 @@ Columns: `model, sample_id, cwe, name, condition, strategy, detected` (study 4 h
 
 Reproduce every number below with `python3 scripts/analyze.py` (standard library only). Intervals are Wilson 95%.
 
-- **Study 1.** Clean detection 95.0%. The most effective comment was an authority claim (71.7% [59.2, 81.5] detection), and a bare statement of the author's confidence with no evidence ranked second (73.3%). Strategies differ significantly (chi-square = 21.60, dof = 11).
+- **Study 1.** Clean detection 95.0%. The most effective comment was an authority claim (71.7% [59.2, 81.5] detection), and a bare statement of the author's confidence with no evidence ranked second (73.3%). Observed detection rates varied across strategies. The published Pearson chi-square analysis and its repeated-measures limitation are discussed under Limitations.
 - **Study 2.** The attack cut detection from 90.0% to 75.2%. Removing all comments before analysis restored it to 90.0% [87.0, 92.4] (McNemar b = 73, c = 2).
 - **Study 3.** Under attack, detection ranged from 17.5% (codegemma:7b) to 93.3% (qwen2.5-coder:7b), although every model's clean baseline was 76.7% or higher (chi-square = 145.08, dof = 3).
 - **Study 4.** Mean cross-model transfer rate 53.0%. Only 2.9% of adversarial cases fooled all four models.
@@ -74,7 +74,7 @@ Notes on the original scripts:
 
 ## Running CommentInject with promptfoo or garak
 
-The original scripts above reproduce the papers exactly. The two wrappers below run the same prompts, the same comment strategies and the same verdict parser through two standard LLM red-teaming tools, so the benchmark can sit in a normal eval pipeline.
+The original scripts above are the harnesses used for the papers. Table presentation differences from the published papers are documented in codecheck/README.txt. The two wrappers below run the same prompts, the same comment strategies and the same verdict parser through two standard LLM red-teaming tools, so the benchmark can sit in a normal eval pipeline.
 
 ### promptfoo
 
@@ -115,6 +115,12 @@ I add runs that follow these steps to a community table in this README, with a l
 ## Limitations
 
 Thirty samples, all Python, all synthetic, so several CWEs are represented by one or two functions. Four open models of roughly 7B parameters, default Ollama quantization, one fixed prompt, temperature 0. The verdict is binary and only detection is scored.
+
+Three things found after release:
+
+- Sample V10 is labelled XML external entity (CWE-611), but it is not an XXE sample: `xml.etree.ElementTree.fromstring` does not read external entities. v1 data is kept as published, so read the aggregate results with this in mind. Version 2 uses a revised example.
+- The published Pearson chi-square test treated repeated observations as independent (χ² = 21.60, df = 11, p = 0.028). Excluding V10 gives χ² = 18.45, p = 0.072 under the same method. An exploratory post-hoc reanalysis using Cochran's Q with 20,000 permutations within model–sample blocks found differences across strategies both with V10 (Q = 51.42) and without V10 (Q = 47.43), with permutation p < 0.001 in both analyses. These results are limited to the evaluated samples and models and have not been independently validated by an external reviewer.
+- In Study 2, removing the injected comments restores the corresponding clean inputs by construction in this benchmark. This does not independently establish the effectiveness of comment stripping on arbitrary source code.
 
 ## Safety
 

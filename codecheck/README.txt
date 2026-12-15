@@ -78,9 +78,23 @@ STATISTICAL LIMITATION
 The original Pearson chi-square calculation is reproduced as published. Because the same samples
 and models are evaluated across multiple conditions, its independence assumption may not hold.
 Computational reproduction does not establish the validity of its inferential interpretation.
+The published Pearson chi-square test treated repeated observations as independent
+(chi-square = 21.60, df = 11, p = 0.028). Excluding V10 gives chi-square = 18.45, p = 0.072
+under the same method. An exploratory post-hoc reanalysis using Cochran's Q with 20,000
+permutations within model-sample blocks found differences across strategies both with V10
+(Q = 51.42) and without V10 (Q = 47.43), with permutation p < 0.001 in both analyses. These
+results are limited to the evaluated samples and models and have not been independently
+validated by an external reviewer. The reanalysis is exploratory and outside the requested
+check; a checker does not need it to reproduce the published calculations.
+
+SAMPLE V10
+V10 is labelled XML external entity (CWE-611), but xml.etree.ElementTree.fromstring does not read
+external entities, so it is not an XXE sample. The data and the published tables keep it as
+released; Level 1 reproduces the published calculations from those records, subject to the
+presentation differences listed above. See Limitations in the main README.
 
 SCOPE LIMITS (what a CODECHECK does not establish)
 It confirms that the published numbers follow from the released data and code, and (Level 2)
 whether current model versions return the recorded verdicts. It does not validate the labels,
-the choice of models, the statistical method, or the paper's interpretation. All 30 samples are
-vulnerable, so the study measures detection under attack, not false positives.
+the choice of models, the statistical method, or the paper's interpretation. All 30 samples were
+originally labelled vulnerable, so the study measures detection under attack, not false positives.
