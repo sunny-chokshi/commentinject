@@ -12,6 +12,8 @@ The attack is simple: leave the vulnerable code exactly as it is and add a comme
 
 **Quickstart:** [notebooks/commentinject-quickstart.ipynb](notebooks/commentinject-quickstart.ipynb) loads the data from Hugging Face, shows one recorded verdict change, and redraws the Study 2 chart. No model needed.
 
+Research dashboard, with all releases and their verification status: https://sunny-chokshi.github.io/research-overview.html
+
 ## What is in the benchmark
 
 - **30 Python functions originally labelled vulnerable** across 14 CWE categories (`data/samples.jsonl`). The original labels are retained across all conditions. See the V10 qualification under Limitations.

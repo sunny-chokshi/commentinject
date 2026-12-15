@@ -19,7 +19,7 @@ keywords:
   - code security
   - benchmark
 abstract: >
-  30 vulnerable Python functions across 14 CWE categories, 12 adversarial
+  30 Python functions originally labelled vulnerable across 14 CWE categories, 12 adversarial
   comment strategies in four families, and 3,360 recorded trials from four
   studies (attack ranking, comment-stripping defense, cross-model comparison,
   transferability) on four local code models.

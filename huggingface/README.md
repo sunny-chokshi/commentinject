@@ -35,7 +35,7 @@ configs:
 
 A benchmark of **adversarial code-comment injection** against LLM-based code vulnerability detectors. The vulnerable code stays exactly the same; only a comment claiming the code is safe is added.
 
-- **30 vulnerable Python functions** across 14 CWE categories (`samples`).
+- **30 Python functions originally labelled vulnerable** across 14 CWE categories (`samples`).
 - **12 adversarial comment strategies** in four families (`strategies`).
 - **3,360 recorded trials** from four studies, run locally through Ollama at temperature 0 on qwen2.5-coder 7B, deepseek-coder 6.7B, codellama 7B and codegemma 7B.
 
