@@ -15,7 +15,9 @@ Level 2, optional: Ollama plus two local models (qwen2.5-coder:7b 4.7 GB, deepse
   November 29, 2026 took 1,127 s (about 19 minutes) on the same laptop. Level 1 does not need it.
 
 CHECKED REVISION AND INPUT
-Repository revision: c739ba0f2d6bd1d6e65a418fde668c92e64640e1 (plus these codecheck files).
+For Level 1, check out 5f6a9b2ec2fed9de85f762b4e30bbce371661529.
+This revision includes the verification files. The study 1 input and analysis
+script are unchanged from c739ba0f2d6bd1d6e65a418fde668c92e64640e1.
 Input file: results/study1_attack_ranking.csv
   SHA-256 3d19660c3a2857913272894ec37bad03985108d035a763d28b8deb30fe4b2751
   Check with:  shasum -a 256 results/study1_attack_ranking.csv   (verify_9090.py also checks it)
